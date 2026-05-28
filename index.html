@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakUp English Academy</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --text: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --border: #e2e8f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 0 5%;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--primary-dark) !important; color: #fff !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+    }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .stat h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .stat p { font-size: 0.85rem; color: var(--gray); }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(37,99,235,0.15);
+      max-width: 380px;
+      width: 100%;
+    }
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .lesson-title { font-weight: 700; font-size: 1rem; }
+    .lesson-sub { font-size: 0.82rem; color: var(--gray); }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .progress-bar {
+      background: #e2e8f0;
+      border-radius: 50px;
+      height: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--primary), #7c3aed);
+      height: 100%;
+      border-radius: 50px;
+      width: 72%;
+      animation: fillBar 1.5s ease 0.5s both;
+    }
+    @keyframes fillBar { from { width: 0 } to { width: 72% } }
+
+    .lesson-items { display: flex; flex-direction: column; gap: 0.75rem; }
+    .lesson-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      background: var(--light);
+    }
+    .lesson-item.done { color: var(--gray); }
+    .lesson-item.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .check { color: #10b981; font-size: 1.1rem; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 90px 5%; }
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--gray);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 3.5rem;
+    }
+    .inner { max-width: 1200px; margin: 0 auto; }
+
+    /* ── FEATURES ── */
+    #features { background: #fff; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .feature-card {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(37,99,235,0.1);
+      border-color: var(--primary);
+    }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      background: #eff6ff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .feature-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.65; }
+
+    /* ── COURSES ── */
+    #courses { background: var(--light); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .course-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    .course-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .course-header {
+      padding: 2rem;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .course-header::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      width: 120px;
+      height: 120px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    .c1 { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .c2 { background: linear-gradient(135deg, #059669, #0891b2); }
+    .c3 { background: linear-gradient(135deg, #d97706, #dc2626); }
+    .course-level {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .course-header h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .course-header p { font-size: 0.88rem; opacity: 0.85; }
+    .course-body { padding: 1.75rem; }
+    .course-meta {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.25rem;
+    }
+    .course-meta span { display: flex; align-items: center; gap: 0.35rem; }
+    .course-price {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+    .price-sub { font-size: 0.8rem; color: var(--gray); }
+    .btn-enroll {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-enroll:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: #fff; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .quote-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      opacity: 0.15;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 1rem; }
+    .testimonial-card p { color: var(--gray); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.7; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .a1 { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .a2 { background: linear-gradient(135deg, #059669, #0891b2); }
+    .a3 { background: linear-gradient(135deg, #d97706, #dc2626); }
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-role { font-size: 0.8rem; color: var(--gray); }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      text-align: center;
+      padding: 90px 5%;
+    }
+    #cta h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    #cta p { font-size: 1.1rem; opacity: 0.85; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      padding: 0.9rem 2.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: 0.9rem;
+    }
+    footer a { color: #cbd5e1; text-decoration: none; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate-on-scroll.from-left {
+      transform: translateX(-40px);
+    }
+    .animate-on-scroll.from-right {
+      transform: translateX(40px);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-buttons { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .features-grid,
+      .courses-grid,
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 1.5rem 5%;
+        border-bottom: 1px solid var(--border);
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">Speak<span>Up</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Why Us</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#cta" class="nav-cta">Start Free</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">🏆 #1 English Academy Online</span>
+      <h1>Speak English with <span>Confidence</span> — Fast</h1>
+      <p>Live lessons, expert teachers, and a proven method that gets you fluent in months — not years. Join 3,000+ students already transforming their English.</p>
+      <div class="hero-buttons">
+        <a href="#courses" class="btn-primary">Start Free Trial</a>
+        <a href="#features" class="btn-outline">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><h3>3K+</h3><p>Active Students</p></div>
+        <div class="stat"><h3>98%</h3><p>Success Rate</p></div>
+        <div class="stat"><h3>15+</h3><p>Expert Teachers</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="avatar">S</div>
+          <div>
+            <div class="lesson-title">Business English</div>
+            <div class="lesson-sub">Unit 4 · Advanced</div>
+          </div>
+        </div>
+        <div class="progress-label"><span>Progress</span><span>72%</span></div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <div class="lesson-items">
+          <div class="lesson-item done"><span class="check">✓</span> Presentations & Meetings</div>
+          <div class="lesson-item done"><span class="check">✓</span> Email Writing Skills</div>
+          <div class="lesson-item active"><span class="dot"></span> Negotiation Language</div>
+          <div class="lesson-item"><span style="color:#cbd5e1">○</span> Professional Vocabulary</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="inner">
+    <p class="section-label">Why SpeakUp</p>
+    <h2 class="section-title animate-on-scroll">Everything you need to succeed</h2>
+    <p class="section-sub animate-on-scroll delay-1">Our method combines live teaching, structured practice, and real-world conversation to build fluency fast.</p>
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-icon">🎯</div>
+        <h3>Personalized Learning Path</h3>
+        <p>Every student gets a custom curriculum designed around their goals — whether it's business, travel, or everyday conversation.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>Native-Level Teachers</h3>
+        <p>Learn from certified, experienced teachers with proven track records. Real feedback, real progress — every single lesson.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <div class="feature-icon">📱</div>
+        <h3>Learn Anywhere, Anytime</h3>
+        <p>Live Zoom sessions, recorded lessons, and practice exercises available 24/7 from any device — desktop or mobile.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-1">
+        <div class="feature-icon">🗣️</div>
+        <h3>Speaking-First Method</h3>
+        <p>We focus on speaking from day one. No boring grammar drills — real conversations that build confidence fast.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <div class="feature-icon">📊</div>
+        <h3>Track Your Progress</h3>
+        <p>Detailed reports after every lesson so you always know where you stand and what to focus on next.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <div class="feature-icon">💬</div>
+        <h3>Small Groups & 1-on-1</h3>
+        <p>Choose intimate group sessions (max 6 students) or private lessons for maximum attention and faster results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="inner">
+    <p class="section-label">Our Courses</p>
+    <h2 class="section-title animate-on-scroll">Find your perfect level</h2>
+    <p class="section-sub animate-on-scroll delay-1">From complete beginners to advanced speakers — we have the right course for you.</p>
+    <div class="courses-grid">
+      <div class="course-card animate-on-scroll delay-1">
+        <div class="course-header c1">
+          <span class="course-level">Beginner</span>
+          <h3>English Foundations</h3>
+          <p>Build confidence from the ground up</p>
+        </div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>📚 32 Lessons</span>
+            <span>⏱ 3 months</span>
+            <span>👤 1-on-1</span>
+          </div>
+          <div class="course-price">
+            <div><div class="price">$149<span style="font-size:1rem;font-weight:500">/mo</span></div><div class="price-sub">Cancel anytime</div></div>
+            <a href="#cta" class="btn-enroll">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card animate-on-scroll delay-2">
+        <div class="course-header c2">
+          <span class="course-level">Intermediate</span>
+          <h3>Fluency Accelerator</h3>
+          <p>Go from good to great — fast</p>
+        </div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>📚 48 Lessons</span>
+            <span>⏱ 4 months</span>
+            <span>👥 Group</span>
+          </div>
+          <div class="course-price">
+            <div><div class="price">$199<span style="font-size:1rem;font-weight:500">/mo</span></div><div class="price-sub">Cancel anytime</div></div>
+            <a href="#cta" class="btn-enroll">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card animate-on-scroll delay-3">
+        <div class="course-header c3">
+          <span class="course-level">Advanced</span>
+          <h3>Business English Pro</h3>
+          <p>Master professional English</p>
+        </div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>📚 60 Lessons</span>
+            <span>⏱ 6 months</span>
+            <span>👤 1-on-1</span>
+          </div>
+          <div class="course-price">
+            <div><div class="price">$249<span style="font-size:1rem;font-weight:500">/mo</span></div><div class="price-sub">Cancel anytime</div></div>
+            <a href="#cta" class="btn-enroll">Enroll Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="inner">
+    <p class="section-label">Student Stories</p>
+    <h2 class="section-title animate-on-scroll">Real results, real people</h2>
+    <p class="section-sub animate-on-scroll delay-1">Don't take our word for it — hear from students who transformed their English with SpeakUp.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card animate-on-scroll delay-1">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★★</div>
+        <p>After 3 months with SpeakUp I got promoted at work. My manager said my presentations completely changed. I can't believe how fast I improved.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar a1">DK</div>
+          <div><div class="author-name">David Kim</div><div class="author-role">Marketing Manager, Tel Aviv</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-on-scroll delay-2">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★★</div>
+        <p>I tried other apps and courses before but nothing worked. SpeakUp is different — the teachers actually care and the method gets real results. Highly recommend!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar a2">SL</div>
+          <div><div class="author-name">Sara Levi</div><div class="author-role">Software Engineer, Haifa</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card animate-on-scroll delay-3">
+        <span class="quote-icon">"</span>
+        <div class="stars">★★★★★</div>
+        <p>Moving to London was scary but SpeakUp gave me the confidence to handle everything — job interviews, meetings, social situations. Worth every penny.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar a3">MR</div>
+          <div><div class="author-name">Maya Rozenberg</div><div class="author-role">Designer, London</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2 class="animate-on-scroll">Ready to speak English with confidence?</h2>
+  <p class="animate-on-scroll delay-1">Start your free trial today — no credit card required. Your first lesson is on us.</p>
+  <a href="#" class="btn-white animate-on-scroll delay-2">Start Free Trial →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 SpeakUp English Academy. All rights reserved. | <a href="#">Privacy Policy</a> · <a href="#">Terms</a></p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+  $(document).ready(function () {
+
+    // ── Hamburger menu ──
+    $('#hamburger').on('click', function () {
+      $('#navLinks').toggleClass('open');
+    });
+
+    // ── Nav shadow on scroll ──
+    $(window).on('scroll', function () {
+      if ($(this).scrollTop() > 10) {
+        $('nav').css('box-shadow', '0 2px 20px rgba(0,0,0,0.08)');
+      } else {
+        $('nav').css('box-shadow', 'none');
+      }
+    });
+
+    // ── Scroll-triggered animations ──
+    function checkAnimations() {
+      var windowBottom = $(window).scrollTop() + $(window).height();
+      $('.animate-on-scroll').each(function () {
+        var elementTop = $(this).offset().top;
+        if (elementTop < windowBottom - 60) {
+          $(this).addClass('visible');
+        }
+      });
+    }
+
+    // Run on scroll and on load
+    $(window).on('scroll', checkAnimations);
+    checkAnimations();
+
+    // ── Smooth scroll for anchor links ──
+    $('a[href^="#"]').on('click', function (e) {
+      var target = $(this.getAttribute('href'));
+      if (target.length) {
+        e.preventDefault();
+        $('html, body').animate({
+          scrollTop: target.offset().top - 70
+        }, 600);
+        $('#navLinks').removeClass('open');
+      }
+    });
+
+    // ── Counter animation for stats ──
+    function animateCounters() {
+      $('.stat h3').each(function () {
+        var $el = $(this);
+        var target = parseInt($el.text());
+        if ($el.data('animated')) return;
+        $el.data('animated', true);
+        $({ count: 0 }).animate({ count: target }, {
+          duration: 1500,
+          easing: 'swing',
+          step: function () {
+            var suffix = $el.text().replace(/[0-9]/g, '');
+            $el.text(Math.floor(this.count) + suffix);
+          },
+          complete: function () {
+            $el.text(target + $el.text().replace(/[0-9]/g, ''));
+          }
+        });
+      });
+    }
+
+    // Trigger counters when hero stats are visible
+    $(window).on('scroll', function () {
+      var heroStatsTop = $('.hero-stats').offset().top;
+      if ($(window).scrollTop() + $(window).height() > heroStatsTop) {
+        animateCounters();
+      }
+    });
+
+  });
+</script>
+</body>
+</html>
